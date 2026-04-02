@@ -294,7 +294,7 @@ objects << <<~TEXT
 				CODE_SIGN_STYLE = Automatic;
 				GENERATE_INFOPLIST_FILE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.clipbored.tests;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.clipbored.tests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 6.0;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ClipBored.app/Contents/MacOS/ClipBored";
@@ -308,7 +308,7 @@ objects << <<~TEXT
 				CODE_SIGN_STYLE = Automatic;
 				GENERATE_INFOPLIST_FILE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.clipbored.tests;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.clipbored.tests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 6.0;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ClipBored.app/Contents/MacOS/ClipBored";

@@ -11,8 +11,6 @@
 
 F206174AE8EF23380FC3E1F0 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AppState.swift; path = AppState.swift; sourceTree = "<group>"; };
 
-50CF4372373619FDD3556098 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AutoPasteService.swift; path = AutoPasteService.swift; sourceTree = "<group>"; };
-
 68B41228B04A47824E5ABC9A = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ChooserPanelController.swift; path = ChooserPanelController.swift; sourceTree = "<group>"; };
 
 9EEAB792530AE82FFD6618E5 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ChooserView.swift; path = ChooserView.swift; sourceTree = "<group>"; };
@@ -54,8 +52,6 @@ A00000000000000000000014 = {isa = PBXFileReference; explicitFileType = wrapper.c
 
 D1824DE26DDDFA1BCC09DB81 = {isa = PBXBuildFile; fileRef = F206174AE8EF23380FC3E1F0; };
 
-597BE594269DEC63B4283A74 = {isa = PBXBuildFile; fileRef = 50CF4372373619FDD3556098; };
-
 E004EF884F918FAF390ABFB0 = {isa = PBXBuildFile; fileRef = 68B41228B04A47824E5ABC9A; };
 
 30262DFA71B00A1860B3BB86 = {isa = PBXBuildFile; fileRef = 9EEAB792530AE82FFD6618E5; };
@@ -96,7 +92,6 @@ A00000000000000000000006 = {
 		700AD9618FCD58ED84814517,
 				4D7C2C402F4BF8758EEC7E77,
 				F206174AE8EF23380FC3E1F0,
-				50CF4372373619FDD3556098,
 				68B41228B04A47824E5ABC9A,
 				9EEAB792530AE82FFD6618E5,
 				2B11C5996E2ABAD3CC5BEA55,
@@ -156,7 +151,6 @@ A0000000000000000000000D = {
 		84260901EB6C2444F0E738D1,
 				4F33C118BED91697150B1992,
 				D1824DE26DDDFA1BCC09DB81,
-				597BE594269DEC63B4283A74,
 				E004EF884F918FAF390ABFB0,
 				30262DFA71B00A1860B3BB86,
 				0F836D9246BFC9D314EDE76E,
@@ -290,7 +284,7 @@ A0000000000000000000001B = {
 		CODE_SIGN_STYLE = Automatic;
 		GENERATE_INFOPLIST_FILE = YES;
 		MACOSX_DEPLOYMENT_TARGET = 14.0;
-		PRODUCT_BUNDLE_IDENTIFIER = com.clipbored.tests;
+		PRODUCT_BUNDLE_IDENTIFIER = io.github.clipbored.tests;
 		PRODUCT_NAME = "$(TARGET_NAME)";
 		SWIFT_VERSION = 6.0;
 		TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ClipBored.app/Contents/MacOS/ClipBored";
@@ -304,7 +298,7 @@ A0000000000000000000001C = {
 		CODE_SIGN_STYLE = Automatic;
 		GENERATE_INFOPLIST_FILE = YES;
 		MACOSX_DEPLOYMENT_TARGET = 14.0;
-		PRODUCT_BUNDLE_IDENTIFIER = com.clipbored.tests;
+		PRODUCT_BUNDLE_IDENTIFIER = io.github.clipbored.tests;
 		PRODUCT_NAME = "$(TARGET_NAME)";
 		SWIFT_VERSION = 6.0;
 		TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ClipBored.app/Contents/MacOS/ClipBored";
