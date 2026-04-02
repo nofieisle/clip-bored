@@ -11,6 +11,7 @@ final class ChooserPanelController {
     private let appState: AppState
     private let panel: ChooserPanel
     private var localEventMonitor: Any?
+    private var previousApplication: NSRunningApplication?
 
     init(appState: AppState) {
         self.appState = appState
@@ -49,6 +50,7 @@ final class ChooserPanelController {
 
     func show() {
         appState.prepareChooser()
+        rememberPreviousApplication()
         if let screen = NSScreen.main ?? NSApp.keyWindow?.screen {
             let visibleFrame = screen.visibleFrame
             let origin = NSPoint(
@@ -62,8 +64,16 @@ final class ChooserPanelController {
         panel.makeKeyAndOrderFront(nil)
     }
 
-    func hide() {
+    func hide(restorePreviousApplication: Bool = false) {
         panel.orderOut(nil)
+
+        guard restorePreviousApplication, let previousApplication else {
+            return
+        }
+
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) {
+            previousApplication.activate()
+        }
     }
 
     private func installKeyHandler() {
@@ -83,7 +93,7 @@ final class ChooserPanelController {
                 }
                 return nil
             case 53:
-                hide()
+                hide(restorePreviousApplication: true)
                 return nil
             case 125:
                 appState.moveSelection(delta: 1)
@@ -102,7 +112,17 @@ final class ChooserPanelController {
             return
         }
 
-        hide()
+        hide(restorePreviousApplication: true)
+    }
+
+    private func rememberPreviousApplication() {
+        let currentProcessID = ProcessInfo.processInfo.processIdentifier
+        guard let frontmostApplication = NSWorkspace.shared.frontmostApplication else {
+            previousApplication = nil
+            return
+        }
+
+        previousApplication = frontmostApplication.processIdentifier == currentProcessID ? nil : frontmostApplication
     }
 
     private func isTextCompositionActive() -> Bool {
