@@ -9,16 +9,19 @@ let package = Package(
     products: [
         .executable(
             name: "ClipBored",
-            targets: ["ClipBoredApp"]
+            targets: ["ClipBored"]
         )
     ],
     targets: [
         .executableTarget(
-            name: "ClipBoredApp"
+            name: "ClipBored",
+            path: "ClipBored",
+            exclude: ["Resources"]
         ),
         .testTarget(
-            name: "ClipBoredAppTests",
-            dependencies: ["ClipBoredApp"]
+            name: "ClipBoredTests",
+            dependencies: ["ClipBored"],
+            path: "ClipBoredTests"
         )
     ]
 )

@@ -1,3 +1,6 @@
 .build/
 .scratch-build/
+.scratch-xcode/
 dist/
+*.xcarchive
+ClipBored.xcodeproj/xcuserdata/

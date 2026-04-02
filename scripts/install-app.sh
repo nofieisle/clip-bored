@@ -13,6 +13,7 @@ if [[ ! -d "${SOURCE_APP}" ]]; then
 fi
 
 mkdir -p "${DESTINATION_BASE}"
+rm -rf "${DESTINATION_APP}"
 ditto "${SOURCE_APP}" "${DESTINATION_APP}"
 
 echo "Installed ${DESTINATION_APP}"

@@ -1,6 +1,6 @@
 import Foundation
 import Testing
-@testable import ClipBoredApp
+@testable import ClipBored
 
 struct FixedKeyProvider: KeyMaterialProvider {
     func fetchOrCreateKeyMaterial() throws -> Data {

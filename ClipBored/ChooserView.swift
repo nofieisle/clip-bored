@@ -69,6 +69,13 @@ struct ChooserView: View {
                                 .background(index == appState.selectionIndex ? Color.accentColor.opacity(0.18) : Color.clear)
                             }
                             .buttonStyle(.plain)
+                            .onHover { isHovering in
+                                guard isHovering else {
+                                    return
+                                }
+
+                                appState.selectItem(at: index)
+                            }
                         }
                     }
                 }

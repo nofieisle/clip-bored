@@ -108,6 +108,14 @@ final class AppState: ObservableObject {
         selectionIndex = min(max(nextIndex, 0), itemCount - 1)
     }
 
+    func selectItem(at index: Int) {
+        guard filteredItems.indices.contains(index) else {
+            return
+        }
+
+        selectionIndex = index
+    }
+
     func activateSelection() -> ClipboardItem? {
         guard let item = selectedItem else {
             return nil
