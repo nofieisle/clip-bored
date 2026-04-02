@@ -10,16 +10,10 @@ final class ChooserPanel: NSPanel {
 final class ChooserPanelController {
     private let appState: AppState
     private let panel: ChooserPanel
-    private let autoPasteService: AutoPasteService
     private var localEventMonitor: Any?
-    private var pasteTargetApplication: NSRunningApplication?
 
-    init(
-        appState: AppState,
-        autoPasteService: AutoPasteService = AutoPasteService()
-    ) {
+    init(appState: AppState) {
         self.appState = appState
-        self.autoPasteService = autoPasteService
 
         let panel = ChooserPanel(
             contentRect: NSRect(x: 0, y: 0, width: 560, height: 460),
@@ -55,7 +49,6 @@ final class ChooserPanelController {
 
     func show() {
         appState.prepareChooser()
-        rememberPasteTarget()
         if let screen = NSScreen.main ?? NSApp.keyWindow?.screen {
             let visibleFrame = screen.visibleFrame
             let origin = NSPoint(
@@ -110,24 +103,6 @@ final class ChooserPanelController {
         }
 
         hide()
-
-        do {
-            try autoPasteService.pasteIntoApplication(pasteTargetApplication)
-        } catch AutoPasteServiceError.accessibilityPermissionRequired {
-            showAccessibilityPermissionAlert()
-        } catch {
-            appState.reportError("自動貼り付けに失敗しました。")
-        }
-    }
-
-    private func rememberPasteTarget() {
-        let currentProcessID = ProcessInfo.processInfo.processIdentifier
-        guard let application = NSWorkspace.shared.frontmostApplication else {
-            pasteTargetApplication = nil
-            return
-        }
-
-        pasteTargetApplication = application.processIdentifier == currentProcessID ? nil : application
     }
 
     private func isTextCompositionActive() -> Bool {
@@ -136,17 +111,5 @@ final class ChooserPanelController {
         }
 
         return false
-    }
-
-    private func showAccessibilityPermissionAlert() {
-        let alert = NSAlert()
-        alert.alertStyle = .warning
-        alert.messageText = "自動貼り付けにはアクセシビリティ許可が必要です"
-        alert.informativeText = """
-        履歴から選択した内容を元の入力欄へ即座に貼り付けるには、ClipBored にアクセシビリティの許可が必要です。
-        システム設定 > プライバシーとセキュリティ > アクセシビリティ で許可してください。
-        """
-        alert.addButton(withTitle: "OK")
-        alert.runModal()
     }
 }

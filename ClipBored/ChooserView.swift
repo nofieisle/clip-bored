@@ -93,7 +93,7 @@ struct ChooserView: View {
             Divider()
 
             HStack {
-                Text("↑↓ で選択 / Enter で再コピー / Esc で閉じる")
+                Text("↑↓ で選択 / Enter でクリップボードへ再コピー / Esc で閉じる")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
                 Spacer()

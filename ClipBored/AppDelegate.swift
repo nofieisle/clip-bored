@@ -64,7 +64,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         Shift + Command + V で履歴パネルを開きます。
         保存対象はテキストのみで、履歴は暗号化してローカルに保持します。
         パスワード管理アプリなど一部の高リスクアプリからのコピーは既定で保存しません。
-        一覧から選ぶと元の入力欄へ自動貼り付けします。初回はアクセシビリティ許可が必要になる場合があります。
+        一覧から選ぶと内容をクリップボードへ戻します。その後の貼り付けは Command + V で行ってください。
         """
         alert.addButton(withTitle: "OK")
         alert.runModal()
