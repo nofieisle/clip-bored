@@ -41,42 +41,51 @@ struct ChooserView: View {
                 )
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
-                ScrollView {
-                    LazyVStack(spacing: 0) {
-                        ForEach(Array(appState.filteredItems.enumerated()), id: \.element.id) { index, item in
-                            Button {
-                                onActivate(item)
-                            } label: {
-                                VStack(alignment: .leading, spacing: 6) {
-                                    Text(item.chooserPreview)
-                                        .font(.body)
-                                        .foregroundStyle(.primary)
-                                        .frame(maxWidth: .infinity, alignment: .leading)
-                                    HStack {
-                                        if let sourceBundleID = item.sourceBundleID {
-                                            Text(sourceBundleID)
+                ScrollViewReader { proxy in
+                    ScrollView {
+                        LazyVStack(spacing: 0) {
+                            ForEach(Array(appState.filteredItems.enumerated()), id: \.element.id) { index, item in
+                                Button {
+                                    onActivate(item)
+                                } label: {
+                                    VStack(alignment: .leading, spacing: 6) {
+                                        Text(item.chooserPreview)
+                                            .font(.body)
+                                            .foregroundStyle(.primary)
+                                            .frame(maxWidth: .infinity, alignment: .leading)
+                                        HStack {
+                                            if let sourceBundleID = item.sourceBundleID {
+                                                Text(sourceBundleID)
+                                                    .font(.caption)
+                                                    .foregroundStyle(.secondary)
+                                            }
+                                            Spacer()
+                                            Text(item.copiedAt.formatted(date: .abbreviated, time: .shortened))
                                                 .font(.caption)
                                                 .foregroundStyle(.secondary)
                                         }
-                                        Spacer()
-                                        Text(item.copiedAt.formatted(date: .abbreviated, time: .shortened))
-                                            .font(.caption)
-                                            .foregroundStyle(.secondary)
                                     }
+                                    .padding(.horizontal, 16)
+                                    .padding(.vertical, 12)
+                                    .background(index == appState.selectionIndex ? Color.accentColor.opacity(0.18) : Color.clear)
                                 }
-                                .padding(.horizontal, 16)
-                                .padding(.vertical, 12)
-                                .background(index == appState.selectionIndex ? Color.accentColor.opacity(0.18) : Color.clear)
-                            }
-                            .buttonStyle(.plain)
-                            .onHover { isHovering in
-                                guard isHovering else {
-                                    return
-                                }
+                                .buttonStyle(.plain)
+                                .id(item.id)
+                                .onHover { isHovering in
+                                    guard isHovering else {
+                                        return
+                                    }
 
-                                appState.selectItem(at: index)
+                                    appState.selectItem(at: index)
+                                }
                             }
                         }
+                    }
+                    .onAppear {
+                        scrollToSelection(using: proxy)
+                    }
+                    .onChange(of: appState.selectedItem?.id) { _, _ in
+                        scrollToSelection(using: proxy)
                     }
                 }
             }
@@ -105,5 +114,15 @@ struct ChooserView: View {
             }
         }
         .onExitCommand(perform: onClose)
+    }
+
+    private func scrollToSelection(using proxy: ScrollViewProxy) {
+        guard let selectedID = appState.selectedItem?.id else {
+            return
+        }
+
+        withAnimation(.easeInOut(duration: 0.12)) {
+            proxy.scrollTo(selectedID, anchor: .center)
+        }
     }
 }
