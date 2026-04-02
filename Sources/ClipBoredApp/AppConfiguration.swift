@@ -2,6 +2,7 @@ import Foundation
 
 enum AppConfiguration {
     static let appName = "ClipBored"
+    static let bundleIdentifier = Bundle.main.bundleIdentifier ?? "com.clipbored.app"
     static let historyFilename = "history.json.enc"
     static let maximumHistoryItems = 100
     static let menuPreviewCount = 8
@@ -11,7 +12,7 @@ enum AppConfiguration {
     static let retentionPeriod: TimeInterval = 7 * 24 * 60 * 60
     static let pauseDuration: TimeInterval = 10 * 60
     static let customPasteboardMarker = "com.clipbored.generated"
-    static let keychainService = "com.clipbored.history-key"
+    static let keychainService = "\(bundleIdentifier).history-key"
     static let keychainAccount = "default"
     static let onboardingDefaultsKey = "didShowOnboarding"
 

@@ -21,6 +21,13 @@ struct ChooserView: View {
                 )
                 .textFieldStyle(.roundedBorder)
                 .focused($isSearchFieldFocused)
+
+                Button(action: onClose) {
+                    Label("閉じる", systemImage: "xmark.circle.fill")
+                        .labelStyle(.titleAndIcon)
+                }
+                .buttonStyle(.borderless)
+                .foregroundStyle(.secondary)
             }
             .padding(16)
 
