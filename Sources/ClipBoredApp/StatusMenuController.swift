@@ -34,19 +34,9 @@ final class StatusMenuController: NSObject {
         let menu = NSMenu()
         menu.autoenablesItems = false
 
-        let recentItems = Array(appState.items.prefix(AppConfiguration.menuPreviewCount))
-        if recentItems.isEmpty {
-            let emptyItem = NSMenuItem(title: "履歴はまだありません", action: nil, keyEquivalent: "")
-            emptyItem.isEnabled = false
-            menu.addItem(emptyItem)
-        } else {
-            for item in recentItems {
-                let menuItem = NSMenuItem(title: item.menuPreview, action: #selector(copyRecentItem(_:)), keyEquivalent: "")
-                menuItem.target = self
-                menuItem.representedObject = item.id.uuidString
-                menu.addItem(menuItem)
-            }
-        }
+        let shortcutItem = NSMenuItem(title: "Shift + Command + V で履歴を開く", action: nil, keyEquivalent: "")
+        shortcutItem.isEnabled = false
+        menu.addItem(shortcutItem)
 
         menu.addItem(.separator())
 
@@ -70,18 +60,6 @@ final class StatusMenuController: NSObject {
         menu.addItem(quitItem)
 
         statusItem.menu = menu
-    }
-
-    @objc private func copyRecentItem(_ sender: NSMenuItem) {
-        guard
-            let rawIdentifier = sender.representedObject as? String,
-            let identifier = UUID(uuidString: rawIdentifier),
-            let item = appState.items.first(where: { $0.id == identifier })
-        else {
-            return
-        }
-
-        appState.copyItem(item)
     }
 
     @objc private func openHistory() {
