@@ -25,8 +25,8 @@
 ## 開発コマンド
 
 ```bash
-swift build
-swift test
+swift build --scratch-path "$PWD/.scratch-build/build"
+swift test --scratch-path "$PWD/.scratch-build/test"
 swift run
 scripts/build-app.sh
 scripts/install-app.sh
@@ -38,6 +38,7 @@ scripts/install-app.sh
 - ログイン時起動を安定させる運用は、`ClipBored.xcodeproj` から署名付き `.app` を作る前提です。
 - `Shift + Option + V` は `macOS Sequoia` 以降の制約を踏まえて採用していません。
 - ログイン時起動の有効化は `.app` バンドルとして実行しているときにだけ機能します。`swift run` 実行中はメニューから案内のみ表示します。
+- Xcode が入らない古い macOS では、既存の `.app` を使うか `swift run` / `swift build` ベースで運用してください。
 
 ## .app と自動起動
 
@@ -47,3 +48,10 @@ scripts/install-app.sh
 - `scripts/install-app.sh` で `~/Applications/ClipBored.app` に配置できます。
 - `.app` を起動したあと、メニューの `ログイン時に起動を有効化` を選ぶと `SMAppService` でログイン項目に登録します。
 - 署名付き `.app` が作れない環境でも、履歴の再コピー機能自体は `swift run` や既存の `.app` で使えます。
+
+## 現在の操作仕様
+
+- 履歴から `Enter` またはクリックで選ぶと、内容をクリップボードへ再コピーします。
+- 選択直後は元のアプリへフォーカスを戻すので、そのまま `Command + V` を押せます。
+- 自動貼り付けは行いません。アクセシビリティ許可も不要です。
+- メニューバークリック時には履歴本文を表示せず、管理操作だけを出します。
